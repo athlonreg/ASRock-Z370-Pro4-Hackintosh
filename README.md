@@ -123,6 +123,7 @@ Completed validating OpenCore/OC/config.plist in 1 ms. No issues found.
 附加静态检查结果：
 
 - 所有启用的 ACPI、Kext、UEFI Driver、Tool 路径及 Kext 可执行文件均存在。
+- BOOTx64、OpenCore、官方 Drivers/Tools、核心 RELEASE Kexts、HfsPlus 和 Resources 均与各自官方来源逐文件一致；USBInjectAll 与原 EFI 一致。
 - 所有启用 Kext 的 Info.plist 均可解析。
 - Lilu 在 VirtualSMC、SMCProcessor、SMCSuperIO、AppleALC 等 Lilu 插件之前加载。
 - ALC892 `layout-id=1`、USBInjectAll 0.7.5、Vega SSDT 和 SMBIOS 前后保持一致。
@@ -143,6 +144,15 @@ Completed validating OpenCore/OC/config.plist in 1 ms. No issues found.
 - AirportItlwm-Tahoe 2.0.0 ZIP SHA-256 为 `a05274cdd6c04a9bf8b1c95fa8c866977f80b67c9ad4a92486b375199b4f536a`，与发布方 `SHA256SUMS-r14.txt` 一致。
 - AirportItlwm 可执行文件 SHA-256 为 `ab8688febf2ccc78984ea6b2b9be933cb14317bc7951983330ffadab32d3a2f8`，与 2.0.0 安装文档一致。
 - ALC892、USBInjectAll、Vega SSDT、SMBIOS 以及被注释的历史 Broadcom 条目均与原配置保持一致。
+
+配置与主程序 SHA-256：
+
+| 文件 | SHA-256 |
+| ---- | ------- |
+| 核心分支 `OpenCore/OC/config.plist` | `e85815b07cb61502ce199abb9e8d5db46b5049280d24b3ad48e1f975a743ce6c` |
+| 实验分支 `OpenCore/OC/config.plist` | `2685c7b86b372326fae970e733432b7b97485b91913b959216ac084a7196f291` |
+| 两分支共用的 `OpenCore/BOOT/BOOTx64.efi` | `d0163dfbe5d2ea46aececd7d7349acfa5b75dfed2993e8489816f3dda71914c8` |
+| 两分支共用的 `OpenCore/OC/OpenCore.efi` | `9ef21f9d846a992c030fa5858736a6d9efa70a3b4ad88b8d747338bb457b14d4` |
 
 这些结果只覆盖配置结构、路径、版本、二进制来源和保留项，不构成真实硬件验证，也不表示 OCLP 根补丁已执行。
 
