@@ -79,7 +79,9 @@ OpenCore 1.0.8 RELEASE 对应提交为 `6fe4d15cb66596d99d8cfedce69d8fc6dad71886
 | IO80211FamilyLegacy.kext | 12.0 | 从原 EFI 备份恢复 |
 | AirPortBrcmNIC.kext（插件） | 14.0 | 随原 IO80211FamilyLegacy 恢复 |
 
-实验配置默认使用 VHT，不添加 `-itlwmhe`、`-itlwmbf` 或 `-novht`。`DisableIoMapper=false` 只是 mapped DMA 测试路径的配置前提，不能证明 AppleVTD 已启用，也不能证明 BE200 实际使用 mapped DMA。
+实验配置默认使用 VHT，不添加 `-itlwmhe`、`-itlwmbf` 或 `-novht`。启动参数只新增 `-amfipassbeta`；`DisableIoMapper=false` 只是 mapped DMA 测试路径的配置前提，不能证明 AppleVTD 已启用，也不能证明 BE200 实际使用 mapped DMA。
+
+实验分支同时恢复原 IOSkywalk Block 和 `bluetoothExternalDongleFailed`、`bluetoothInternalControllerInfo` 两个蓝牙 NVRAM 参数。被注释的 Broadcom IOName 仿冒条目作为历史配置保留，但键名仍以 `#` 开头、不会启用，也没有把它冒充为 BE200 的 PCI 路径。
 
 **仅安装 AirportItlwm.kext 不足以让 BE200 工作。** 该驱动要求 [OCLP-CustoMac 3.0.0+](https://github.com/kgp-macPro/OCLP-CustoMac/releases/tag/v3.0.0) 以及与当前 Tahoe 系统匹配的 Ventura Legacy/Modern Wireless 根补丁、KDK 和安全设置。仓库不附带 OCLP 应用，也没有执行任何根卷补丁。系统更新后必须按对应版本文档重新核对补丁状态。
 
@@ -127,7 +129,22 @@ Completed validating OpenCore/OC/config.plist in 1 ms. No issues found.
 - `SSDT-VEGA.aml` SHA-256：`375001d3210fa5fdd1b4b59ab7841a95ae8e7303185cbfb67aef4c04159dac56`。
 - `SSDT-PLUG-_PR.PR00.aml` SHA-256：`5c58ee91d3109ee21c7ef2cb411e6d3a589ba5a16a5880ce62e1672e984d260a`。
 
-这些结果只覆盖配置结构、路径、版本和保留项，不构成真实硬件验证。
+实验分支使用同一 OpenCore 1.0.8 校验工具得到：
+
+```text
+Completed validating OpenCore/OC/config.plist in 1 ms. No issues found.
+```
+
+实验分支共 19 个启用 Kext，附加顺序为 IOSkywalkFamily → IO80211FamilyLegacy → AirPortBrcmNIC → AMFIPass → AirportItlwm → IntelBluetoothFirmware → IntelBTPatcher → BlueToolFixup。静态审计确认：
+
+- 所有启用路径和 plist 检查无错误，IOSkywalk Block、`-amfipassbeta`、蓝牙 NVRAM 和 `DisableIoMapper=false` 均符合本分支的实验设计。
+- `-itlwmhe`、`-itlwmbf`、`-novht` 均未加入。
+- AMFIPass、IOSkywalkFamily、IO80211FamilyLegacy 与原 EFI 备份逐文件一致；AirportItlwm、IntelBluetoothFirmware、IntelBTPatcher、BlueToolFixup 与各自官方发布包逐文件一致。
+- AirportItlwm-Tahoe 2.0.0 ZIP SHA-256 为 `a05274cdd6c04a9bf8b1c95fa8c866977f80b67c9ad4a92486b375199b4f536a`，与发布方 `SHA256SUMS-r14.txt` 一致。
+- AirportItlwm 可执行文件 SHA-256 为 `ab8688febf2ccc78984ea6b2b9be933cb14317bc7951983330ffadab32d3a2f8`，与 2.0.0 安装文档一致。
+- ALC892、USBInjectAll、Vega SSDT、SMBIOS 以及被注释的历史 Broadcom 条目均与原配置保持一致。
+
+这些结果只覆盖配置结构、路径、版本、二进制来源和保留项，不构成真实硬件验证，也不表示 OCLP 根补丁已执行。
 
 ## BIOS
 
