@@ -1,5 +1,23 @@
 ## 更新日志
 
+- 2026-12-6
+  - 新增 `update/opencore-1.0.8-tahoe-26.7.3` 核心配置分支与 `experimental/be200-tahoe-26.7.3` 实验分支，目标系统为 macOS Tahoe 26.7.3；两个分支均未完成目标硬件实机验证。
+  - 升级 OpenCore 至 1.0.8 RELEASE，更新 BOOTx64、OpenCore、OpenRuntime、OpenCanopy、ResetNvramEntry、ToggleSipEntry、OpenShell 和 ResetSystem。
+  - 更新 OcBinaryData Resources 至 `640e7e9240938f2529e725351e1e1150dc3569db` 快照，替换 HfsPlus.efi，并修正原 `HFSPlus.efi` 与配置路径的大小写差异。
+  - 按 OpenCore 1.0.8 Sample.plist 为全部 UEFI Driver 条目补充 HideVerbose，调整 Driver 顺序；未加入其他机器的示例硬件属性。
+  - Update Lilu to 1.7.2。
+  - Update VirtualSMC, SMCProcessor and SMCSuperIO to 1.3.8，同时替换原含 Git 冲突标记、无法解析的 Info.plist。
+  - Update WhateverGreen to 1.7.1。
+  - Update AppleALC to 1.9.8；ALC892 设备路径和 layout-id=1 保持不变，但 Tahoe 26 的 AppleHDA 移除意味着音频仍需额外恢复措施与实机验证。
+  - Update NVMeFix to 1.1.3。
+  - Update RestrictEvents to 1.1.6。
+  - Update LucyRTL8125Ethernet to 1.2.4。
+  - IntelMausi 保持 1.0.8，重新使用官方 RELEASE 包；USBInjectAll 保持 0.7.5。
+  - SSDT-VEGA.aml、SSDT-PLUG-_PR.PR00.aml 及其 DSL 文件保持字节不变；MacPro7,1 SMBIOS 的序列号、MLB、UUID、ROM 未重新生成或替换。
+  - 核心配置不加载 BE200/OCLP 实验组件；实验分支单独恢复 AMFIPass 1.4.1、IOSkywalkFamily 1.0、IO80211FamilyLegacy 12.0、AirPortBrcmNIC 14.0，并使用 AirportItlwm-Tahoe 2.0.0、IntelBluetoothFirmware/IntelBTPatcher 2.5.1、BlueToolFixup 2.7.2。
+  - 实验配置增加 `-amfipassbeta`，默认不启用 HE/BF 附加参数；BE200 需要 OCLP-CustoMac 3.0.0+ 和匹配的根补丁，未声称 Wi-Fi、蓝牙或 Continuity 已正常。
+  - 核心配置通过 OpenCore 1.0.8 ocvalidate，启用路径、Kext plist/可执行文件和关键硬件保留项通过静态检查。
+  - 原 EFI 备份为 `Backup/OpenCore-master-0b2ec0d.zip`，SHA-256 为 `878b891a92921f8a0182df8733daa34c1035791e9396d70b8c70f54ed75cb843`。
 - 2022-7-6
   - Update AppleALC to 1.7.3
   - Update Lilu to 1.6.1
