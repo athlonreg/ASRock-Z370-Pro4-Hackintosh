@@ -15,8 +15,8 @@
   - IntelMausi 保持 1.0.8，重新使用官方 RELEASE 包；USBInjectAll 保持 0.7.5。
   - SSDT-VEGA.aml、SSDT-PLUG-_PR.PR00.aml 及其 DSL 文件保持字节不变；MacPro7,1 SMBIOS 的序列号、MLB、UUID、ROM 未重新生成或替换。
   - 核心配置不加载 BE200/OCLP 实验组件；实验分支单独恢复 AMFIPass 1.4.1、IOSkywalkFamily 1.0、IO80211FamilyLegacy 12.0、AirPortBrcmNIC 14.0，并使用 AirportItlwm-Tahoe 2.0.0、IntelBluetoothFirmware/IntelBTPatcher 2.5.1、BlueToolFixup 2.7.2。
-  - 实验配置增加 `-amfipassbeta`，默认不启用 HE/BF 附加参数；BE200 需要 OCLP-CustoMac 3.0.0+ 和匹配的根补丁，未声称 Wi-Fi、蓝牙或 Continuity 已正常。
-  - 核心配置通过 OpenCore 1.0.8 ocvalidate，启用路径、Kext plist/可执行文件和关键硬件保留项通过静态检查。
+  - 实验配置增加 `-amfipassbeta`，恢复原 IOSkywalk Block、蓝牙 NVRAM 和未启用的历史 Broadcom 条目；默认不启用 HE/BF 附加参数。BE200 需要 OCLP-CustoMac 3.0.0+ 和匹配的根补丁，未声称 Wi-Fi、蓝牙或 Continuity 已正常。
+  - 核心与实验配置均通过 OpenCore 1.0.8 ocvalidate；启用路径、Kext plist/可执行文件、实验驱动来源和关键硬件保留项通过静态检查。
   - 原 EFI 备份为 `Backup/OpenCore-master-0b2ec0d.zip`，SHA-256 为 `878b891a92921f8a0182df8733daa34c1035791e9396d70b8c70f54ed75cb843`。
 - 2022-7-6
   - Update AppleALC to 1.7.3
